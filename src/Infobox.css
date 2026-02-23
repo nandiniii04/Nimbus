@@ -1,0 +1,236 @@
+.infobox-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.weather-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ─── Image Hero ─── */
+.card-image-container {
+  position: relative;
+}
+
+.card-image {
+  object-fit: cover;
+  filter: brightness(0.75) saturate(1.2);
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.05) 0%,
+    rgba(0,0,0,0.65) 100%
+  );
+}
+
+.city-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1.5rem 1rem;
+  color: #fff;
+}
+
+.city-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.city-name span {
+  font-weight: 400;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+.main-temp {
+  display: flex;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0.2rem 0 0.5rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.weather-icon-img {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
+  margin-right: 4px;
+}
+
+.weather-chip {
+  background: rgba(255,255,255,0.2) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Card Content ─── */
+.card-content {
+  padding: 1.25rem 1.5rem 1.5rem !important;
+}
+
+.weather-desc {
+  font-size: 1rem !important;
+  opacity: 0.7;
+  margin-bottom: 1.25rem !important;
+  text-transform: capitalize;
+  font-style: italic;
+  color: inherit;
+}
+
+/* ─── Stats Grid ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: background 0.2s;
+}
+
+.stat-card:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.stat-icon {
+  font-size: 1.4rem !important;
+  margin-bottom: 0.25rem;
+}
+
+.stat-icon.feels   { color: #f97316; }
+.stat-icon.humidity { color: #38bdf8; }
+.stat-icon.wind     { color: #a78bfa; }
+.stat-icon.visibility { color: #34d399; }
+
+.stat-label {
+  font-size: 0.72rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ─── Min / Max Row ─── */
+.minmax-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 0.9rem 0.5rem;
+}
+
+.minmax-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.arrow-icon {
+  font-size: 1.1rem !important;
+}
+
+.arrow-icon.down { color: #38bdf8; }
+.arrow-icon.up   { color: #f97316; }
+.arrow-icon.mid  { color: #a78bfa; }
+
+.minmax-label {
+  font-size: 0.7rem;
+  opacity: 0.55;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+.minmax-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.divider-v {
+  width: 1px;
+  height: 48px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ─── Light Mode ─── */
+.light .weather-card {
+  background: rgba(255,255,255,0.82) !important;
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.14) !important;
+}
+
+.light .stat-card {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
+}
+
+.light .stat-card:hover {
+  background: rgba(0,0,0,0.07);
+}
+
+.light .minmax-row {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
+}
+
+.light .divider-v {
+  background: rgba(0,0,0,0.12);
+}
+
+.light .stat-label,
+.light .minmax-label,
+.light .weather-desc {
+  color: #374151;
+}
+
+.light .stat-value,
+.light .minmax-val {
+  color: #111827;
+}

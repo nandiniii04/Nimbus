@@ -1,0 +1,77 @@
+.search-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.search-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.search-input {
+  flex: 1;
+  border-radius: 12px;
+}
+
+/* MUI override for dark theme */
+.search-input .MuiOutlinedInput-root {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  transition: background 0.3s;
+}
+
+.search-input .MuiOutlinedInput-root:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.search-input .MuiInputLabel-root {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-input .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.search-input .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #60a5fa;
+}
+
+.search-input .MuiInputLabel-root.Mui-focused {
+  color: #60a5fa;
+}
+
+.search-btn {
+  height: 56px;
+  padding: 0 1.5rem !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #3b82f6, #6366f1) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: none !important;
+  font-size: 1rem !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.55) !important;
+}
+
+/* Light mode adjustments */
+.light .search-input .MuiOutlinedInput-root {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1e293b;
+}
+.light .search-input .MuiInputLabel-root {
+  color: rgba(0, 0, 0, 0.55);
+}
+.light .search-input .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,195 @@
+/* ===================================================
+   App.css — Global App-level Styles
+   Nimbus Weather App
+=================================================== */
+
+/* ─── Google Font ─── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* ─── App Root Wrapper ─── */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Selection Color ─── */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: inherit;
+}
+
+/* ─── Utility: Fade Up Animation ─── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Utility: Float Animation ─── */
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ─── Utility: Pulse Glow ─── */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0px rgba(99, 102, 241, 0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.5);
+  }
+}
+
+/* ─── MUI Global Overrides ─── */
+
+/* Remove default MUI button text transform */
+.MuiButton-root {
+  text-transform: none !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* MUI Card default border-radius override */
+.MuiCard-root {
+  border-radius: 20px !important;
+}
+
+/* MUI TextField font */
+.MuiInputBase-root,
+.MuiInputLabel-root,
+.MuiFormHelperText-root {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+/* MUI Chip font */
+.MuiChip-root {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Dark Theme MUI overrides ─── */
+.dark .MuiOutlinedInput-root {
+  color: #f1f5f9 !important;
+}
+
+.dark .MuiInputLabel-root {
+  color: rgba(241, 245, 249, 0.55) !important;
+}
+
+.dark .MuiInputLabel-root.Mui-focused {
+  color: #60a5fa !important;
+}
+
+.dark .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.dark .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.dark .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #60a5fa !important;
+}
+
+.dark .MuiFormHelperText-root {
+  color: #f87171 !important;
+}
+
+/* ─── Light Theme MUI overrides ─── */
+.light .MuiOutlinedInput-root {
+  color: #1e293b !important;
+}
+
+.light .MuiInputLabel-root {
+  color: rgba(30, 41, 59, 0.55) !important;
+}
+
+.light .MuiInputLabel-root.Mui-focused {
+  color: #3b82f6 !important;
+}
+
+.light .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(0, 0, 0, 0.18) !important;
+}
+
+.light .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+.light .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #3b82f6 !important;
+}
+
+.light .MuiFormHelperText-root {
+  color: #ef4444 !important;
+}
+
+/* ─── Responsive Tweaks ─── */
+@media (max-width: 480px) {
+  .main-temp {
+    font-size: 2.2rem !important;
+  }
+
+  .city-name {
+    font-size: 1.3rem !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+
+  .hero-title {
+    font-size: 1.8rem !important;
+  }
+}
