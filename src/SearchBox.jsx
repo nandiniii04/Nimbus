@@ -5,7 +5,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import "./SearchBox.css";
 
 const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-const API_KEY = "e64e0807ebb123a4cd1dcb70a8cab128";
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 
 export default function SearchBox({ updateInfo }) {
   const [city, setCity] = useState("");
